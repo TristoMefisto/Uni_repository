@@ -11,19 +11,19 @@
 :root{
   --bg:#f6f7f9; --panel:#ffffff; --ink:#1b2333; --muted:#5b6476; --line:#e2e5ec;
   --navy:#1e3a5f; --room:#0f766e; --studio:#c2410c; --ucl:#1e3a5f; --hover:#eef2f8;
-  --st-todo:#6b7280; --st-sent:#2563eb; --st-visit:#a16207; --st-done:#15803d;
+  --st-todo:#6b7280; --st-sent:#2563eb; --st-visit:#a16207; --st-done:#15803d; --st-silent:#c2410c;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --bg:#11151c; --panel:#181e27; --ink:#e7ebf2; --muted:#9aa4b6; --line:#2a3240;
     --navy:#8fb3e0; --room:#2dd4bf; --studio:#fb923c; --ucl:#8fb3e0; --hover:#202836;
-    --st-todo:#9ca3af; --st-sent:#60a5fa; --st-visit:#facc15; --st-done:#4ade80;
+    --st-todo:#9ca3af; --st-sent:#60a5fa; --st-visit:#facc15; --st-done:#4ade80; --st-silent:#fb923c;
   }
 }
 :root[data-theme="dark"]{
   --bg:#11151c; --panel:#181e27; --ink:#e7ebf2; --muted:#9aa4b6; --line:#2a3240;
   --navy:#8fb3e0; --room:#2dd4bf; --studio:#fb923c; --ucl:#8fb3e0; --hover:#202836;
-  --st-todo:#9ca3af; --st-sent:#60a5fa; --st-visit:#facc15; --st-done:#4ade80;
+  --st-todo:#9ca3af; --st-sent:#60a5fa; --st-visit:#facc15; --st-done:#4ade80; --st-silent:#fb923c;
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Fira Sans",system-ui,sans-serif}
@@ -89,9 +89,9 @@ li:hover,li.on{background:var(--hover)}
 <script>
 const ESPO=[50.667937,4.611546];
 const HOUSES=[
- {a:"Cours de Valduc 14",s:"Contattato",q:"Lauzelle",t:"Stanza",m2:9,p:375,w:14,ws:11,ll:[50.674884,4.612839],ok:true,d:"Cucina e bagno condivisi, giardino. Spese incluse."},
- {a:"Rue du Rondia 6",s:"Contattato",q:"Bruyères",t:"Stanza",m2:10,p:395,w:8,ws:14,ll:[50.664884,4.605956],ok:true,d:"Letto a soppalco, doccia privata, angolo cottura, WC condiviso. 375 + 20 spese."},
- {a:"Rue du Prieuré 4",s:"Contattato",q:"Lauzelle",t:"Monolocale",m2:20,p:600,w:16,ws:11,ll:[50.675395,4.62008],ok:false,d:"Angolo cottura e bagno privati, giardino."},
+ {a:"Cours de Valduc 14",s:"Senza risposta",q:"Lauzelle",t:"Stanza",m2:9,p:375,w:14,ws:11,ll:[50.674884,4.612839],ok:true,d:"Cucina e bagno condivisi, giardino. Spese incluse."},
+ {a:"Rue du Rondia 6",s:"Senza risposta",q:"Bruyères",t:"Stanza",m2:10,p:395,w:8,ws:14,ll:[50.664884,4.605956],ok:true,d:"Letto a soppalco, doccia privata, angolo cottura, WC condiviso. 375 + 20 spese."},
+ {a:"Rue du Prieuré 4",s:"Senza risposta",q:"Lauzelle",t:"Monolocale",m2:20,p:600,w:16,ws:11,ll:[50.675395,4.62008],ok:false,d:"Angolo cottura e bagno privati, giardino."},
  {a:"Sentier des Aquarelles 1",s:"Contattato",q:"Bruyères",t:"Monolocale",m2:25,p:600,w:7,ws:14,ll:[50.665734,4.606141],ok:true,d:"Ristrutturato, cucina privata, ingresso separato, sul lago."},
  {a:"Rue des Wallons 15",s:"Contattato",q:"Centro",t:"Monolocale",m2:25,p:575,w:7,ws:2,ll:[50.668955,4.616638],ok:false,d:"Annuncio su skot.be e student.be."},
  {a:"Boucle Jean de Nivelles 4",s:"Contattato",q:"Lauzelle",t:"Monolocale",m2:25,p:600,w:8,ws:8,ll:[50.672521,4.611636],ok:false,d:"3° piano, semi-arredato, cucina con forno, lavastoviglie e lavatrice. 500 + 100 spese. Annuncio su Facebook."},
@@ -112,7 +112,7 @@ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{
   maxZoom:19,attribution:'&copy; OpenStreetMap contributors',className:dark?'tiles-dark':''}).addTo(map);
 [500,1000].forEach(r=>L.circle(ESPO,{radius:r,color:css('--navy'),weight:1,opacity:.5,fill:false,dashArray:'2 6'}).addTo(map));
 UCL.forEach(u=>L.marker(u.ll,{icon:L.divIcon({className:'ucl-icon',html:`<div class="ucl-label">${u.n}</div>`,iconSize:null,iconAnchor:[0,10]})}).addTo(map));
-const ST={'Da contattare':'var(--st-todo)','Contattato':'var(--st-sent)','Visita':'var(--st-visit)','Preso':'var(--st-done)'};
+const ST={'Da contattare':'var(--st-todo)','Contattato':'var(--st-sent)','Senza risposta':'var(--st-silent)','Visita':'var(--st-visit)','Preso':'var(--st-done)'};
 const stTag=h=>`<span class="st" style="color:${ST[h.s]}">${h.s}</span>`;
 const eur=n=>n==null?'?':n.toLocaleString('it-IT');
 const markers=HOUSES.map(h=>{
